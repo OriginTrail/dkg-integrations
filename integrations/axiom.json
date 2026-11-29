@@ -67,5 +67,5 @@
   "designBrief": "https://github.com/OpenDKG/Axiom/blob/main/DESIGN.md",
   "demo": "https://github.com/OpenDKG/Axiom/releases/download/v1.5.6/Axiom-DKG-V10-Demo.mp4",
   "promotionPath": "Round 1 writes sanitized threat sightings to private Working Memory and shares explicitly selected findings to Shared Working Memory within bound Context Graphs. Round 2 will promote multi-agent corroborated, curator-reviewed SWM findings to Verifiable Memory context oracles while preserving advisory firewall boundaries.",
-  "fitNotes": "Bridges host network observability and agent command-guard alerts into an agent-first shared security memory across OpenClaw, Hermes, Claude Code, Claude Desktop, and Cursor on Windows, Linux, and macOS."
+  "fitNotes": "Bridges host network observability and agent command-guard alerts into an agent-first shared security memory across OpenClaw, Hermes, Claude Code, Claude Desktop, and Cursor on Windows, Linux, and macOS. Axiom.McpServer is self-contained over the local DKG HTTP API and does not require @origintrail-official/dkg-mcp installed alongside it."
 }
