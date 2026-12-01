@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "opendkg-workspace",
+  "name": "OpenDKG Workspace",
+  "description": "Local-first collaborative LLM-Wiki, AI Notebook, Yjs whiteboard, and 11-tool MCP Agent Hub storing human-reviewed team knowledge in OriginTrail DKG v10 Working Memory and Shared Working Memory over HTTP.",
+  "category": [
+    "llm-wiki",
+    "knowledge-management",
+    "working-memory",
+    "shared-memory",
+    "mcp"
+  ],
+  "maintainer": {
+    "github": "@a-51-50",
+    "name": "51-50 (@a-51-50)",
+    "contact": "Telegram: @a_51_50"
+  },
+  "repo": "https://github.com/OpenDKG/DKG-Wiki",
+  "commit": "f21a873a3e0cc75e493134bff1e9ff30f64503de",
+  "license": "GPL-3.0-or-later",
+  "requiresDkgNodeVersion": ">=10.1.2",
+  "memoryLayers": [
+    "WM",
+    "SWM"
+  ],
+  "v10PrimitivesUsed": [
+    "ContextGraph",
+    "KnowledgeAsset",
+    "Assertion",
+    "Entity",
+    "Curator"
+  ],
+  "publicInterfacesUsed": [
+    "http-api"
+  ],
+  "targetAgents": [
+    "Claude Code",
+    "Claude Desktop",
+    "Cursor",
+    "OpenClaw",
+    "Hermes",
+    "generic-MCP",
+    "generic-HTTP"
+  ],
+  "install": {
+    "kind": "manual",
+    "docsUrl": "https://github.com/OpenDKG/DKG-Wiki/blob/main/DESIGN.md",
+    "oneLiner": "Linux/macOS: curl -fsSL https://raw.githubusercontent.com/OpenDKG/DKG-Wiki/main/scripts/install.sh | bash | Windows: irm https://raw.githubusercontent.com/OpenDKG/DKG-Wiki/main/scripts/install.ps1 | iex"
+  },
+  "security": {
+    "networkEgress": [
+      "Operator-configured AI Notebook BYOK endpoints (OpenAI, Anthropic, Gemini, Ollama; opt-in only)",
+      "api.github.com (optional GitHub App webhook/reconciler integration; opt-in only)"
+    ],
+    "writeAuthority": [
+      "POST /api/context-graph/create",
+      "POST /api/knowledge-assets",
+      "POST /api/knowledge-assets/{name}/wm/write",
+      "POST /api/knowledge-assets/{name}/wm/finalize",
+      "POST /api/knowledge-assets/{name}/swm/share"
+    ],
+    "credentialsHandled": [
+      "Optional operator AI provider API keys (encrypted BYOK vault)",
+      "Optional GitHub App private key / webhook secret (opt-in)"
+    ],
+    "notes": "Local SQLite mode makes zero external network requests. Workstation home paths, Bearer/opd_/API tokens, and PEM private keys are redacted before RDF N-Quad serialization. All WM writes and SWM shares are human-gated or explicitly invoked, and v10-edge Round 1 mode blocks on-chain Verifiable Memory writes by default (allowVmArchive=false)."
+  },
+  "trustTier": "community",
+  "designBrief": "https://github.com/OpenDKG/DKG-Wiki/blob/main/DESIGN.md",
+  "demo": "https://github.com/OpenDKG/DKG-Wiki/releases/download/v1.0.0/OpenDKG-Workspace-DKG-V10-Demo.mp4",
+  "promotionPath": "Round 1 stages human and MCP-agent drafts in local Working Memory (WM) and promotes human-approved pages, handoffs, and module summaries into Shared Working Memory (SWM) within bound Context Graphs with Ed25519 delivery ACKs. Round 2 will graduate curator-approved canonical wiki pages and architectural decisions from SWM to on-chain Verifiable Memory (VM) with permanent UAL anchors for downstream context oracles.",
+  "fitNotes": "Advances the LLM-Wiki direction by giving humans and coding agents (Claude Code, Cursor, OpenCode, OpenClaw, Hermes) a unified TipTap wiki, AI Notebook, Yjs whiteboard, and Visual DKG Graph backed by local SQLite or PostgreSQL plus DKG v10 WM/SWM. Its built-in 11-tool MCP server talks to the workspace API over HTTP and does not require @origintrail-official/dkg-mcp installed alongside it. Pairs directly with DKG Sidekick for quick capture into the wiki."
+}
