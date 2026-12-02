@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "dkg-x402-receipts",
+  "name": "DKG x402 Receipts",
+  "description": "Cryptographically verifies HTTP x402 v1/v2 micropayments (Base USDC EIP-3009 via pure-JS Keccak-256 + EIP-712 + secp256k1 ecrecover and Solana SPL facilitator Ed25519 receipts), checks endpoint SLA & replay nonces, and promotes Curator-gated Paranet seller reputation ContextGraphs on OriginTrail DKG v10 via CLI and MCP.",
+  "category": ["ingestion", "working-memory", "shared-memory", "payments", "mcp"],
+  "maintainer": {
+    "github": "@animus3d",
+    "name": "animus3d"
+  },
+  "repo": "https://github.com/animus3d/dkg-x402-receipts",
+  "commit": "be01fc2a71d761e591cc6a14fefc0b51b17c0c14",
+  "license": "MIT",
+  "requiresDkgNodeVersion": ">=10.0.0",
+  "memoryLayers": ["WM", "SWM"],
+  "v10PrimitivesUsed": ["ContextGraph", "Assertion", "Curator", "KnowledgeAsset"],
+  "publicInterfacesUsed": ["http-api", "mcp"],
+  "targetAgents": ["generic-HTTP", "generic-MCP", "Claude Code", "OpenClaw"],
+
+  "install": {
+    "kind": "manual",
+    "docsUrl": "https://github.com/animus3d/dkg-x402-receipts/blob/main/README.md",
+    "oneLiner": "git clone https://github.com/animus3d/dkg-x402-receipts.git && cd dkg-x402-receipts && git checkout be01fc2a71d761e591cc6a14fefc0b51b17c0c14 && npm test && npm run demo"
+  },
+
+  "security": {
+    "networkEgress": [],
+    "writeAuthority": [
+      "POST /api/context-graph/create",
+      "POST /api/assertion/create",
+      "POST /api/assertion/{name}/write",
+      "POST /api/assertion/{name}/promote",
+      "POST /api/sparql/query"
+    ],
+    "credentialsHandled": ["DKG_AUTH_TOKEN"],
+    "notes": "Zero external runtime dependencies (pure Node.js standard library plus pure-JS Keccak-256 and secp256k1 ecrecover). Zero third-party network egress by default; talks only to the operator's local DKG_API_URL. Non-custodial: verifies payment signatures without requesting or storing spending keys. Enforces a fail-closed 6-invariant Curator Gate before SWM promotion (blocking forged EIP-712/Ed25519 signatures, underpayment, replayed nonces, missing payload commitments, and leaked secrets/local paths). Never publishes to on-chain Verifiable Memory without explicit operator approval."
+  },
+
+  "trustTier": "community",
+
+  "designBrief": "https://github.com/animus3d/dkg-x402-receipts/blob/main/docs/ARCHITECTURE.md",
+  "demo": "https://raw.githubusercontent.com/animus3d/dkg-x402-receipts/v0.1.0/demo/walkthrough.mp4",
+  "promotionPath": "Per-request HTTP x402 payment headers (Base USDC EIP-3009 or Solana SPL facilitator receipts) and HTTP SLA payload commitments enter Working Memory (WM) as canonical RDF N-Quads with a deterministic binary SHA-256 Merkle root. A fail-closed 6-invariant Curator Gate enforces cryptographic signature validity, nonce freshness (replay protection), and zero secret leaks before promoting receipts to a Shared Working Memory (SWM) Paranet Seller Reputation ContextGraph queryable via SPARQL. Approved receipts emit a Round-2 VerifiableMemoryPromotionManifest ready for on-chain Verifiable Memory (VM) conviction publishing upon operator approval.",
+  "fitNotes": "Enables autonomous AI agents participating in HTTP x402 agentic commerce to share cryptographically verified payment settlement and endpoint SLA reputation across a DKG v10 ContextGraph."
+}
