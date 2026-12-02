@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "dkg-sbom-provenance",
+  "name": "DKG SBOM Provenance",
+  "description": "Ingests CycloneDX 1.5 and SPDX 2.3 SBOMs, verifies cryptographic SLSA v1.0 DSSE build provenance (Ed25519/HMAC-SHA256), evaluates OSV/CVE blast radius, and promotes Curator-gated supply-chain ContextGraphs on OriginTrail DKG v10 via CLI and MCP.",
+  "category": ["ingestion", "working-memory", "shared-memory", "security", "mcp"],
+  "maintainer": {
+    "github": "@animus3d",
+    "name": "animus3d"
+  },
+  "repo": "https://github.com/animus3d/dkg-sbom-provenance",
+  "commit": "d805a5fc4ece0ace091388527517ea9d66521560",
+  "license": "MIT",
+  "requiresDkgNodeVersion": ">=10.0.0",
+  "memoryLayers": ["WM", "SWM"],
+  "v10PrimitivesUsed": ["ContextGraph", "Assertion", "Curator", "KnowledgeAsset"],
+  "publicInterfacesUsed": ["http-api", "mcp"],
+  "targetAgents": ["generic-HTTP", "generic-MCP", "Claude Code", "OpenClaw"],
+
+  "install": {
+    "kind": "manual",
+    "docsUrl": "https://github.com/animus3d/dkg-sbom-provenance/blob/main/README.md",
+    "oneLiner": "git clone https://github.com/animus3d/dkg-sbom-provenance.git && cd dkg-sbom-provenance && git checkout d805a5fc4ece0ace091388527517ea9d66521560 && npm test && npm run demo"
+  },
+
+  "security": {
+    "networkEgress": [],
+    "writeAuthority": [
+      "POST /api/context-graph/create",
+      "POST /api/assertion/create",
+      "POST /api/assertion/{name}/write",
+      "POST /api/assertion/{name}/promote",
+      "POST /api/sparql/query"
+    ],
+    "credentialsHandled": ["DKG_AUTH_TOKEN", "SLSA_HMAC_SECRET"],
+    "notes": "Zero external runtime dependencies (pure Node.js standard library). Performs zero third-party network egress by default; talks only to the operator's local DKG_API_URL. Enforces a fail-closed 5-check Curator Gate before promoting Working Memory assertions to Shared Working Memory (blocking missing SHA-256 digests, unverified SLSA signatures, unwaived CRITICAL CVEs, and leaked credentials or local paths in N-Quads). Never publishes to on-chain Verifiable Memory without explicit operator sign-off."
+  },
+
+  "trustTier": "community",
+
+  "designBrief": "https://github.com/animus3d/dkg-sbom-provenance/blob/main/docs/ARCHITECTURE.md",
+  "demo": "https://raw.githubusercontent.com/animus3d/dkg-sbom-provenance/v0.1.0/demo/walkthrough.mp4",
+  "promotionPath": "Per-build CycloneDX/SPDX SBOMs, SLSA v1.0 DSSE attestations, and OSV/CVE advisories enter Working Memory (WM) as canonical RDF N-Quads with a deterministic binary SHA-256 Merkle root. A fail-closed 5-invariant Curator Gate promotes verified, secret-free, zero-unwaived-CRITICAL bundles into a Shared Working Memory (SWM) ContextGraph queryable across services via SPARQL blast-radius queries. On approval, it emits a Round-2 VerifiableMemoryPromotionManifest containing the Merkle root, SLSA builder identity, subject digests, and Oracle SPARQL query hooks ready for on-chain Verifiable Memory (VM) conviction publishing.",
+  "fitNotes": "Advances autonomous agent engineering and verifiable software supply-chain memory by giving AI coding/deployment agents a shared, cryptographically grounded DKG v10 ContextGraph to verify build provenance and transitive CVE blast radius before installing or deploying artifacts."
+}
