@@ -17,7 +17,7 @@
     "contact": "Telegram: @a_51_50 | Co-maintainers: @brxtrac, @dreddster"
   },
   "repo": "https://github.com/OpenDKG/DKG-Wiki",
-  "commit": "f21a873a3e0cc75e493134bff1e9ff30f64503de",
+  "commit": "1099e663cb7b14bd30ab2f83de18909b6b4cc8ca",
   "license": "GPL-3.0-or-later",
   "requiresDkgNodeVersion": ">=10.1.2",
   "memoryLayers": [
