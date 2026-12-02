@@ -1,0 +1,58 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "dkg-citation-oracle",
+  "name": "DKG Citation Oracle",
+  "description": "Citation Resolver & Cross-Graph Research Bridge for OriginTrail DKG v10 WM and SWM. Redacts secrets/paths from LLM-Wiki and autoresearch agent drafts into canonical RDF N-Quads, resolves arXiv/DOI/URL/UAL citations across Context Graphs via SPARQL to canonical UALs, and enforces a fail-closed Curator gate before SWM promotion with a Round-2 Oracle Promotion Manifest.",
+  "category": ["research", "citations", "llm-wiki", "provenance", "mcp"],
+  "maintainer": {
+    "github": "@animus3d",
+    "name": "animus3d"
+  },
+  "repo": "https://github.com/animus3d/dkg-citation-oracle",
+  "commit": "5a12d0673324a5901e3f6549f2af909bb3670a44",
+  "license": "MIT",
+  "requiresDkgNodeVersion": ">=10.0.0",
+  "memoryLayers": ["WM", "SWM"],
+  "v10PrimitivesUsed": [
+    "UAL",
+    "KnowledgeAsset",
+    "ContextGraph",
+    "Assertion",
+    "Integration",
+    "Curator",
+    "Entity"
+  ],
+  "publicInterfacesUsed": ["http-api"],
+  "targetAgents": [
+    "OpenClaw",
+    "Hermes",
+    "AutoResearch",
+    "Claude Code",
+    "Cursor",
+    "generic-MCP",
+    "generic-HTTP"
+  ],
+  "install": {
+    "kind": "manual",
+    "docsUrl": "https://github.com/animus3d/dkg-citation-oracle/blob/5a12d0673324a5901e3f6549f2af909bb3670a44/README.md",
+    "oneLiner": "git clone https://github.com/animus3d/dkg-citation-oracle.git && cd dkg-citation-oracle && npm install --ignore-scripts && npm run build && DKG_API_URL=http://127.0.0.1:8900 DKG_AUTH_TOKEN=<token> npm start (or docker compose up --build)"
+  },
+  "security": {
+    "networkEgress": [],
+    "writeAuthority": [
+      "POST /api/context-graph/create",
+      "POST /api/knowledge-assets",
+      "POST /api/knowledge-assets/{name}/wm/write",
+      "POST /api/knowledge-assets/{name}/wm/finalize",
+      "POST /api/knowledge-assets/{name}/swm/share"
+    ],
+    "credentialsHandled": [],
+    "notes": "Zero external network egress: communicates exclusively with the operator-configured local DKG v10 node HTTP API (DKG_API_URL) using Bearer auth. All ingested agent drafts pass through mandatory secret and workstation-path redaction (PEM blocks, Bearer tokens, API keys, Unix/Windows home paths) before RDF N-Quads serialization. Curator-authority SHARE (POST /api/knowledge-assets/{name}/swm/share) is protected by a fail-closed Curator policy gate requiring explicit curatorApproval=true, non-empty curatorId and rationale (>=10 chars), minimum citation grounding ratio, and zero unredacted secret patterns. Round-1 Verifiable Memory guard explicitly blocks /publish, /endorse, /verify, and /update so no on-chain writes or TRAC/gas spend can occur. Zero runtime npm dependencies and zero preinstall/install/postinstall hooks."
+  },
+  "trustTier": "community",
+  "designBrief": "https://github.com/animus3d/dkg-citation-oracle/blob/5a12d0673324a5901e3f6549f2af909bb3670a44/docs/DESIGN_BRIEF.md",
+  "demo": "https://github.com/animus3d/dkg-citation-oracle/releases/download/v0.1.0/dkg-citation-oracle-demo.mp4",
+  "promotionPath": "Agent research drafts are redacted and written as deterministic RDF N-Quads (schema:ScholarlyArticle, schema:citation, prov:wasDerivedFrom, prov:wasAttributedTo) into project-scoped Working Memory (WM). Cross-graph SPARQL resolution maps informal citations to canonical did:dkg UALs and tracks trust gradient (working-draft vs shared-memory). Upon explicit Curator sign-off, the fail-closed policy gate promotes the finalized asset to Shared Working Memory (SWM) and emits a deterministic Oracle-Ready Promotion Manifest (nquadsSha256, groundingRatio, canonicalDependencies, nextRoundTarget: VM-ContextOracle) ready for zero-rewrite Round 2 Verifiable Memory anchoring and Context Oracle consumption.",
+  "fitNotes": "Built specifically for LLM-Wiki and autoresearch agent swarms (OpenClaw, Hermes, Claude Code, Cursor) via both REST (/v1/*) and MCP JSON-RPC 2.0 (/mcp). Eliminates citation drift and unvetted draft leakage by keeping private scratchpad drafts in WM, surfacing canonical UALs across team Context Graphs, and gating Shared Memory promotion through conversational Curator approval rather than UI merge/voting flows."
+}
