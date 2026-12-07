@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "zotero-dkg",
+  "name": "Zotero DKG",
+  "description": "Imports a Zotero CSL JSON export as a named private Working Memory snapshot, with offline preview and revision comparison.",
+  "category": [
+    "ingestion",
+    "working-memory",
+    "research",
+    "provenance"
+  ],
+  "maintainer": {
+    "github": "@hanzxrr"
+  },
+  "repo": "https://github.com/hanzxrr/zotero-dkg",
+  "commit": "1835e04fb44832a94a75349fe51fa35eed786d76",
+  "license": "Apache-2.0",
+  "requiresDkgNodeVersion": ">=10.1.3 <11",
+  "memoryLayers": [
+    "WM"
+  ],
+  "v10PrimitivesUsed": [
+    "ContextGraph",
+    "KnowledgeAsset",
+    "Assertion"
+  ],
+  "publicInterfacesUsed": [
+    "http-api"
+  ],
+  "targetAgents": [
+    "generic-CLI",
+    "generic-HTTP"
+  ],
+  "install": {
+    "kind": "service",
+    "runtime": "docker",
+    "docker": {
+      "image": "ghcr.io/hanzxrr/zotero-dkg",
+      "version": "0.1.0",
+      "digest": "sha256:a5fd5c4c2d9d98b2d8c79a4b900fbee048a1b58fca7d25a158844b8538e53cfa"
+    }
+  },
+  "security": {
+    "networkEgress": [],
+    "writeAuthority": [
+      "POST /api/knowledge-assets",
+      "POST /api/knowledge-assets/{name}/wm/write",
+      "POST /api/context-graph/create (bundled fictional demo only)"
+    ],
+    "credentialsHandled": [],
+    "notes": "Local loopback HTTP only, no redirects or telemetry. Bibliographic exports are allowlisted; notes, attachments, private file paths, and credentials are not imported. URLs are opt-in and query strings and fragments are removed. The app never invokes SHARE, PUBLISH, registration, or deletion. There are no installation hooks. The Docker demo additionally creates one disposable local graph at startup and serves read-only receipts from a fictional collection; the embedded node uses the mock chain."
+  },
+  "trustTier": "community",
+  "designBrief": "https://github.com/hanzxrr/zotero-dkg/blob/1835e04fb44832a94a75349fe51fa35eed786d76/docs/DESIGN.md",
+  "promotionPath": "An approved bibliography export becomes a scoped, content-addressed Working Memory draft. A Curator can explicitly review and share the draft through standard DKG tools, then publish if warranted. Context oracles can cite the digest and member IRIs; the integration itself does not mint UALs.",
+  "fitNotes": "An LLM Wiki can cite a stable bibliography snapshot, distinguish updated source metadata from previous runs, and narrow research to an explicitly chosen Zotero collection.",
+  "demo": "https://github.com/hanzxrr/zotero-dkg/releases/download/v0.1.0/Zotero-DKG-walkthrough.mp4"
+}
