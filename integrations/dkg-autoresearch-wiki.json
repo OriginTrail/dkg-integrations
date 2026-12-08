@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "dkg-autoresearch-wiki",
+  "name": "DKG Autoresearch & LLM-Wiki",
+  "description": "Project-centric Working and Shared Working Memory integration for autoresearch and LLM-Wiki agents, pairing PROV-O JSON-LD assertions with a fail-closed Curator share gate and MCP stdio server.",
+  "category": [
+    "autoresearch",
+    "llm-wiki",
+    "mcp",
+    "shared-memory",
+    "curator"
+  ],
+  "maintainer": {
+    "github": "@SmartWorker08"
+  },
+  "repo": "https://github.com/SmartWorker08/dkg-autoresearch-wiki",
+  "commit": "5c2a6bec856bcf4adc93ca021ac1340f0c7c3992",
+  "license": "MIT",
+  "requiresDkgNodeVersion": ">=10.0.0",
+  "memoryLayers": [
+    "WM",
+    "SWM"
+  ],
+  "v10PrimitivesUsed": [
+    "ContextGraph",
+    "SubGraph",
+    "Assertion",
+    "Entity",
+    "Curator",
+    "UAL"
+  ],
+  "publicInterfacesUsed": [
+    "http-api"
+  ],
+  "targetAgents": [
+    "AutoResearch",
+    "OpenClaw",
+    "Hermes",
+    "Claude Code",
+    "Cursor",
+    "generic-MCP",
+    "generic-CLI"
+  ],
+  "install": {
+    "kind": "manual",
+    "docsUrl": "https://github.com/SmartWorker08/dkg-autoresearch-wiki#readme",
+    "oneLiner": "git clone https://github.com/SmartWorker08/dkg-autoresearch-wiki.git && cd dkg-autoresearch-wiki && node scripts/demo.mjs"
+  },
+  "security": {
+    "networkEgress": [],
+    "writeAuthority": [
+      "POST /api/memory/turn (Working Memory episodic turn append)",
+      "POST /api/assertion/create (Working Memory assertion creation)",
+      "POST /api/assertion/:name/write (Working Memory JSON-LD write)",
+      "POST /api/context-graph/create (Shared Working Memory context graph creation)",
+      "POST /api/sub-graph/create (Project sub-graph creation)",
+      "POST /api/assertion/:name/promote (Curator SHARE promotion from WM to SWM after fail-closed 5-invariant gate)",
+      "POST /api/shared-memory/catchup (Shared Working Memory gossip catchup cursor sync)"
+    ],
+    "credentialsHandled": [],
+    "notes": "Zero runtime dependencies (Node.js >= 22 built-ins only) and zero external network egress. Talks solely to the local DKG v10 HTTP API (loopback HTTP allowed; remote non-loopback HTTP refused unless HTTPS). Curator SHARE promotion (POST /api/assertion/:name/promote) is fail-closed: raw draft artifacts, missing PROV-O provenance/citations, or payloads matching secret/key patterns are rejected locally before any network write. No Verified Memory (/publish, /endorse, /verify) or direct SPARQL mutations are performed; DKG_AUTH_TOKEN is read only from environment and never logged."
+  },
+  "trustTier": "community",
+  "designBrief": "https://github.com/SmartWorker08/dkg-autoresearch-wiki/blob/5c2a6bec856bcf4adc93ca021ac1340f0c7c3992/DESIGN.md",
+  "demo": "https://github.com/SmartWorker08/dkg-autoresearch-wiki/raw/5c2a6bec856bcf4adc93ca021ac1340f0c7c3992/demo/dkg-autoresearch-wiki-demo.mp4",
+  "promotionPath": "Artifacts begin in private Working Memory (WM) as mutable drafts (status=draft), graduate into Shared Working Memory (SWM) as append-only gossip Assertions only after passing the 5-invariant fail-closed Curator SHARE gate (non-draft status, provenance URI/UAL, secret scan, non-empty claim, explicit project scope), and carry complete W3C PROV-O lineage plus deterministic entity URNs so a downstream Verified Memory Curator or Context Oracle can independently endorse and anchor them into immutable Knowledge Assets (UALs) without schema rewriting.",
+  "fitNotes": "Directly bridges Karpathy-style LLM-Wiki compilation and multi-agent Autoresearch loops onto DKG v10 WM/SWM: each agent keeps private scratchpad runs in WM, shares reproducible benchmark artifacts into a project Context Graph via conflict-free append-only Assertions, and compiles gossip-replicated SWM state into trust-labeled Markdown wikis with automatic unresolved-citation detection."
+}
