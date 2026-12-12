@@ -16,7 +16,7 @@
     "contact": "Telegram: @a_51_50 | Co-maintainers: @brxtrac, @dreddster"
   },
   "repo": "https://github.com/OpenDKG/Axiom",
-  "commit": "4020a235c24ff77ef195a319444fbee6fa067833",
+  "commit": "136d31e44424e3ee98c41cb3a5726bbe6094186e",
   "license": "GPL-3.0-or-later",
   "requiresDkgNodeVersion": ">=10.1.2",
   "memoryLayers": [
@@ -45,7 +45,7 @@
   "install": {
     "kind": "manual",
     "docsUrl": "https://github.com/OpenDKG/Axiom/blob/main/DESIGN.md",
-    "oneLiner": "Install Axiom v1.8.6 for Windows, Linux, or macOS from https://github.com/OpenDKG/Axiom/releases (works out of the box with Cloud ThreatShield Thin Relay, and connects to a local DKG v10.1.2+ Edge Node for WM/SWM)."
+    "oneLiner": "Install Axiom v1.8.8 for Windows, Linux, or macOS from https://github.com/OpenDKG/Axiom/releases (works out of the box with Cloud ThreatShield Thin Relay, and connects to a local DKG v10.1.2+ Edge Node for WM/SWM)."
   },
   "security": {
     "networkEgress": [
@@ -69,5 +69,5 @@
   "designBrief": "https://github.com/OpenDKG/Axiom/blob/main/DESIGN.md",
   "demo": "https://github.com/OpenDKG/Axiom/releases/download/v1.8.6/Axiom-v1.8.6-Demo.mp4",
   "promotionPath": "Round 1 writes sanitized threat sightings to private Working Memory and shares explicitly selected findings to Shared Working Memory within bound Context Graphs, while distributing curator-vetted open threat intelligence to everyday desktop users via a SHA-256 verified Bloom Thin Relay. Round 2 will promote multi-agent corroborated, curator-reviewed SWM findings to Verifiable Memory context oracles while preserving advisory firewall boundaries.",
-  "fitNotes": "Bridges host network observability, real-time connection & Downloads SHA-256 inspection, Safe Quarantine Vault, Tamper Protection, and agent command-guard alerts into an agent-first shared security memory across OpenClaw, Hermes, Claude Code, Claude Desktop, and Cursor on Windows, Linux, and macOS. Axiom.McpServer is self-contained over the local DKG HTTP API and does not require @origintrail-official/dkg-mcp installed alongside it. Live interactive ThreatBridge Observatory: https://threatbridge-thin-relay.opendkg.workers.dev/graph"
+  "fitNotes": "Bridges host network observability, real-time connection & Downloads SHA-256 inspection, Anti-Ransomware Shield, Safe Quarantine Vault (with Restore & Trust SHA-256 allowlist), Offline MCP Guard, Persistence/Hosts guards, and Tamper Protection into an agent-first shared security memory across OpenClaw, Hermes, Claude Code, Claude Desktop, and Cursor on Windows, Linux, and macOS. Axiom.McpServer is self-contained over the local DKG HTTP API and does not require @origintrail-official/dkg-mcp installed alongside it. Live Observatory: https://threatbridge-thin-relay.opendkg.workers.dev/graph | Open Blackbox-compatible security feed: https://threatbridge-thin-relay.opendkg.workers.dev/v1/blackbox/ruleset.json"
 }
