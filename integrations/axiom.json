@@ -16,7 +16,7 @@
     "contact": "Telegram: @a_51_50 | Co-maintainers: @brxtrac, @dreddster"
   },
   "repo": "https://github.com/OpenDKG/Axiom",
-  "commit": "136d31e44424e3ee98c41cb3a5726bbe6094186e",
+  "commit": "b0e691378a03fb36f5ba8812b85d653a6f403af7",
   "license": "GPL-3.0-or-later",
   "requiresDkgNodeVersion": ">=10.1.2",
   "memoryLayers": [
@@ -45,7 +45,7 @@
   "install": {
     "kind": "manual",
     "docsUrl": "https://github.com/OpenDKG/Axiom/blob/main/DESIGN.md",
-    "oneLiner": "Install Axiom v1.8.8 for Windows, Linux, or macOS from https://github.com/OpenDKG/Axiom/releases (works out of the box with Cloud ThreatShield Thin Relay, and connects to a local DKG v10.1.2+ Edge Node for WM/SWM)."
+    "oneLiner": "Install Axiom v1.8.9 for Windows, Linux, or macOS from https://github.com/OpenDKG/Axiom/releases (works out of the box with Cloud ThreatShield Thin Relay, and connects to a local DKG v10.1.2+ Edge Node for WM/SWM)."
   },
   "security": {
     "networkEgress": [
