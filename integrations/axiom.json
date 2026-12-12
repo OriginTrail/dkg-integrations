@@ -1,0 +1,73 @@
+{
+  "$schema": "../schema/integration.schema.json",
+  "schemaVersion": "0.1.0",
+  "slug": "axiom",
+  "name": "Axiom",
+  "description": "Cross-platform host firewall, Cloud ThreatShield, Safe Quarantine Vault, and AI-agent security console storing redacted threat findings as PROV-O Knowledge Assets in DKG v10 Working Memory and Shared Working Memory over loopback HTTP and stdio MCP, paired with a SHA-256 verified Bloom Thin Relay for zero-setup protection.",
+  "category": [
+    "security",
+    "agent-memory",
+    "firewall",
+    "mcp"
+  ],
+  "maintainer": {
+    "github": "@a-51-50",
+    "name": "51-50 (@a-51-50), brx (@brxtrac), dreddster (@dreddster)",
+    "contact": "Telegram: @a_51_50 | Co-maintainers: @brxtrac, @dreddster"
+  },
+  "repo": "https://github.com/OpenDKG/Axiom",
+  "commit": "b0e691378a03fb36f5ba8812b85d653a6f403af7",
+  "license": "GPL-3.0-or-later",
+  "requiresDkgNodeVersion": ">=10.1.2",
+  "memoryLayers": [
+    "WM",
+    "SWM"
+  ],
+  "v10PrimitivesUsed": [
+    "ContextGraph",
+    "KnowledgeAsset",
+    "Assertion",
+    "Entity",
+    "Curator"
+  ],
+  "publicInterfacesUsed": [
+    "http-api"
+  ],
+  "targetAgents": [
+    "OpenClaw",
+    "Hermes",
+    "Claude Code",
+    "Claude Desktop",
+    "Cursor",
+    "generic-MCP",
+    "generic-HTTP"
+  ],
+  "install": {
+    "kind": "manual",
+    "docsUrl": "https://github.com/OpenDKG/Axiom/blob/main/DESIGN.md",
+    "oneLiner": "Install Axiom v1.8.9 for Windows, Linux, or macOS from https://github.com/OpenDKG/Axiom/releases (works out of the box with Cloud ThreatShield Thin Relay, and connects to a local DKG v10.1.2+ Edge Node for WM/SWM)."
+  },
+  "security": {
+    "networkEgress": [
+      "threatbridge-thin-relay.opendkg.workers.dev (Bloom index sync, verified threat lookups, and community FLAG inbox)",
+      "api.github.com and github.com (optional release checks and signed package installs)",
+      "Operator-configured AI analyst provider endpoints (opt-in only; zero telemetry)"
+    ],
+    "writeAuthority": [
+      "POST /api/context-graph/create",
+      "POST /api/knowledge-assets",
+      "POST /api/knowledge-assets/{name}/wm/write",
+      "POST /api/knowledge-assets/{name}/wm/finalize",
+      "POST /api/knowledge-assets/{name}/swm/share"
+    ],
+    "credentialsHandled": [
+      "Optional operator AI provider API key (OS credential store)"
+    ],
+    "notes": "Local DKG HTTP client rejects non-loopback URIs. User home paths, Bearer/API tokens, and PEM keys are redacted before RDF quad generation. All WM writes and SWM shares are explicitly opt-in and execute zero on-chain Verifiable Memory writes. Cloud ThreatShield resolves 99.9% of clean lookups locally in ~0.01 ms via an in-memory 314 KB SHA-256 verified Bloom filter, fails open offline, separates security threats from Privacy Dashboard ads/trackers, and never auto-deletes files (Safe Quarantine Vault is strictly user-initiated and blocks protected OS/Axiom directories)."
+  },
+  "trustTier": "community",
+  "designBrief": "https://github.com/OpenDKG/Axiom/blob/main/DESIGN.md",
+  "demo": "https://github.com/OpenDKG/Axiom/releases/download/v1.8.6/Axiom-v1.8.6-Demo.mp4",
+  "promotionPath": "Round 1 writes sanitized threat sightings to private Working Memory and shares explicitly selected findings to Shared Working Memory within bound Context Graphs, while distributing curator-vetted open threat intelligence to everyday desktop users via a SHA-256 verified Bloom Thin Relay. Round 2 will promote multi-agent corroborated, curator-reviewed SWM findings to Verifiable Memory context oracles while preserving advisory firewall boundaries.",
+  "fitNotes": "Bridges host network observability, real-time connection & Downloads SHA-256 inspection, Anti-Ransomware Shield, Safe Quarantine Vault (with Restore & Trust SHA-256 allowlist), Offline MCP Guard, Persistence/Hosts guards, and Tamper Protection into an agent-first shared security memory across OpenClaw, Hermes, Claude Code, Claude Desktop, and Cursor on Windows, Linux, and macOS. Axiom.McpServer is self-contained over the local DKG HTTP API and does not require @origintrail-official/dkg-mcp installed alongside it. Live Observatory: https://threatbridge-thin-relay.opendkg.workers.dev/graph | Open Blackbox-compatible security feed: https://threatbridge-thin-relay.opendkg.workers.dev/v1/blackbox/ruleset.json"
+}
